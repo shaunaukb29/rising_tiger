@@ -1,15 +1,17 @@
 # Noizora Sound Library — Audio Asset Workflow
 
-This directory holds the centralised manifest (`samples.json`) and web-optimised, **approved** appliance sound recordings for the Noizora Sound Library.
+This directory holds the centralised manifest (`samples.json`) and any approved local audio derivatives for the Noizora Sound Library. The current four published examples are third-party reference clips; the two AC MP3s are served from Wikimedia Commons transcodes so the original multi-megabyte WAVs are not bundled in this repository.
 
 ## Rules
 
 1. **Real recordings only.** Never commit synthetic audio, generated noises, or stock recordings presented as Noizora originals.
 2. **Privacy screening required before publishing.** Verify that each recording contains no background conversations, names, phone numbers, addresses, serial numbers, or account details.
 3. **Strip identifying metadata.** Remove unnecessary EXIF/ID3/location tags from public web derivatives.
-4. **Preserve originals privately.** Keep raw source recordings outside the public website and Git repository. Store only web-optimised derivatives (MP3 or AAC/M4A) here.
+4. **Preserve originals privately.** Keep raw first-party source recordings outside the public website and Git repository. Store only web-optimised derivatives (MP3, AAC/M4A or Ogg) here. For third-party material, an official provider-hosted transcode may be used when documented and reliable; keep the original source-page and licence links in the manifest.
 5. **Do not exaggerate faults.** Avoid aggressive noise reduction or EQ that alters acoustic characteristics. Document any trimming or format conversion.
 6. **Honest cause labelling.** Never mark a suspected fault as confirmed unless independently verified.
+7. **Attribution is mandatory for third-party samples.** A `third_party_reference` entry must include `sourceAttribution`, `sourceUrl`, `licenseName` and `licenseUrl`. For CC BY material, credit the creator, link to the source and licence, and disclose format conversion or other changes.
+8. **Do not overclassify generic operating sounds.** A general spin-cycle recording or steady AC hum is not a bearing, pump or electrical-fault example unless the cause is independently confirmed.
 
 ## Adding a Recording
 

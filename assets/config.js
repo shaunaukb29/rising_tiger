@@ -1,1 +1,1 @@
-window.NOIZORA_CONFIG={washerUrl:"",airConditionerUrl:""};
+window.NOIZORA_CONFIG={washerUrl:"https://washhey-lmyzquvxghxrldayekfuup.streamlit.app/",airConditionerUrl:"https://hemiv8-gm7khvxquq87t5nadl7icq.streamlit.app/"};

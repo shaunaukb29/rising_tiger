@@ -186,6 +186,8 @@
         contentUrl: new URL(s.audioUrl, location.origin).href,
         encodingFormat: s.audioMimeType || "audio/mpeg"
       };
+      if (s.licenseUrl) obj.license = s.licenseUrl;
+      if (s.sourceAttribution) obj.creditText = s.sourceAttribution;
       if (Number.isFinite(Number(s.durationSeconds)) && Number(s.durationSeconds) > 0) {
         obj.duration = `PT${Math.round(Number(s.durationSeconds))}S`;
       }

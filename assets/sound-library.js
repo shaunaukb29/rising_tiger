@@ -31,6 +31,7 @@
     if (sample.applianceCategory !== "washing_machine" && sample.applianceCategory !== "air_conditioner") return false;
     if (!sample.soundCategory) return false;
     if (!Object.prototype.hasOwnProperty.call(VALID_CONFIRMATION, sample.confirmationStatus)) return false;
+    if (sample.recordingOrigin === "third_party_reference" && (!sample.sourceAttribution || !isValidUrl(sample.sourceUrl) || !sample.licenseName || !isValidUrl(sample.licenseUrl))) return false;
     if (!isValidUrl(sample.guideUrl) || !isValidUrl(sample.toolUrl)) return false;
     return true;
   }
@@ -75,7 +76,10 @@
       if (statusEl) statusEl.textContent = "Loading recording…";
     });
     audio.addEventListener("canplay", () => {
-      if (statusEl) statusEl.textContent = "";
+      if (statusEl) {
+        statusEl.textContent = "";
+        statusEl.classList.remove("sl-player-error");
+      }
     });
     audio.addEventListener("play", () => {
       if (activeAudio && activeAudio !== audio) {
@@ -83,6 +87,9 @@
       }
       activeAudio = audio;
       if (statusEl) statusEl.textContent = "";
+    });
+    audio.addEventListener("ended", () => {
+      if (activeAudio === audio) activeAudio = null;
     });
     audio.addEventListener("error", () => {
       if (statusEl) {
@@ -92,37 +99,54 @@
     });
   }
 
+  function safeExternalLink(url, label) {
+    if (typeof url !== "string" || !url.startsWith("https://")) return "";
+    return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+  }
+
+  function renderSourceAttribution(sample) {
+    if (!sample.sourceAttribution && !sample.sourceUrl && !sample.licenseName) return "";
+    const sourceLink = sample.sourceUrl ? safeExternalLink(sample.sourceUrl, sample.sourceLabel || "Source record") : "";
+    const creatorLink = sample.creatorName
+      ? (sample.creatorUrl ? safeExternalLink(sample.creatorUrl, sample.creatorName) : escapeHtml(sample.creatorName))
+      : "";
+    const licenseLink = sample.licenseName
+      ? (sample.licenseUrl ? safeExternalLink(sample.licenseUrl, sample.licenseName) : escapeHtml(sample.licenseName))
+      : "";
+    return `
+      <div class="sl-attribution">
+        ${sample.sourceAttribution ? `<p class="sl-meta-line"><strong>Attribution:</strong> ${escapeHtml(sample.sourceAttribution)}</p>` : ""}
+        <p class="sl-meta-line"><strong>Source:</strong> ${sourceLink || "Source details unavailable"}${creatorLink ? ` · <strong>Creator:</strong> ${creatorLink}` : ""}${licenseLink ? ` · <strong>Licence:</strong> ${licenseLink}` : ""}</p>
+        ${sample.changesMade ? `<p class="sl-meta-line"><strong>Changes:</strong> ${escapeHtml(sample.changesMade)}</p>` : ""}
+      </div>
+    `;
+  }
+
   function renderSampleCard(sample) {
     const card = document.createElement("article");
     card.className = "sl-card";
     card.dataset.sampleId = sample.id;
-
     const applianceLabel = getApplianceLabel(sample.applianceCategory);
     const duration = formatDuration(sample);
     const statusLabel = VALID_CONFIRMATION[sample.confirmationStatus] || "Cause unknown";
     const statusClass = getStatusClass(sample.confirmationStatus);
     const mimeType = sample.audioMimeType || "audio/mpeg";
     const metaParts = [applianceLabel, sample.applianceType, sample.operatingStage, sample.unitLocation].filter(Boolean);
-
-    const reviewerBlock =
-      sample.reviewer && sample.reviewer.name
-        ? `<p class="sl-meta-line"><strong>Technical review:</strong> ${escapeHtml(sample.reviewer.name)}${sample.reviewer.role ? ` (${escapeHtml(sample.reviewer.role)})` : ""}${sample.reviewer.reviewDate ? ` · ${escapeHtml(sample.reviewer.reviewDate)}` : ""}</p>`
-        : `<p class="sl-meta-line"><strong>Technical review:</strong> Not independently reviewed</p>`;
-
-    const confirmedBlock =
-      sample.confirmationStatus === "confirmed_by_qualified_technician" && sample.confirmedCause
-        ? `<p class="sl-meta-line"><strong>Confirmed cause:</strong> ${escapeHtml(sample.confirmedCause)}${sample.supportingEvidence ? ` — ${escapeHtml(sample.supportingEvidence)}` : ""}</p>`
-        : "";
-
-    const explanations =
-      Array.isArray(sample.possibleExplanations) && sample.possibleExplanations.length
-        ? `<p class="sl-meta-line"><strong>Possible explanations:</strong> ${sample.possibleExplanations.map(escapeHtml).join(", ")}</p>`
-        : "";
-
+    const originLabel = sample.recordingOrigin === "third_party_reference" ? "Licensed reference recording" : "Noizora recording";
+    const reviewerBlock = sample.reviewer && sample.reviewer.name
+      ? `<p class="sl-meta-line"><strong>Technical review:</strong> ${escapeHtml(sample.reviewer.name)}${sample.reviewer.role ? ` (${escapeHtml(sample.reviewer.role)})` : ""}${sample.reviewer.reviewDate ? ` · ${escapeHtml(sample.reviewer.reviewDate)}` : ""}</p>`
+      : `<p class="sl-meta-line"><strong>Technical review:</strong> Not independently reviewed</p>`;
+    const confirmedBlock = sample.confirmationStatus === "confirmed_by_qualified_technician" && sample.confirmedCause
+      ? `<p class="sl-meta-line"><strong>Confirmed cause:</strong> ${escapeHtml(sample.confirmedCause)}${sample.supportingEvidence ? ` — ${escapeHtml(sample.supportingEvidence)}` : ""}</p>`
+      : "";
+    const explanations = Array.isArray(sample.possibleExplanations) && sample.possibleExplanations.length
+      ? `<p class="sl-meta-line"><strong>Possible explanations:</strong> ${sample.possibleExplanations.map(escapeHtml).join(", ")}</p>`
+      : "";
     card.innerHTML = `
       <div class="sl-card-head">
         <div class="sl-card-tags">
           <span class="sl-tag">${escapeHtml(applianceLabel)}</span>
+          <span class="sl-origin">${escapeHtml(originLabel)}</span>
           ${duration ? `<span class="sl-duration" aria-label="Duration ${escapeHtml(duration)}">${escapeHtml(duration)}</span>` : ""}
         </div>
         <span class="sl-badge ${statusClass}">${escapeHtml(statusLabel)}</span>
@@ -140,16 +164,12 @@
         ${metaParts.length ? `<p class="sl-meta-line"><strong>Context:</strong> ${metaParts.map(escapeHtml).join(" · ")}</p>` : ""}
         ${sample.recordingCircumstances ? `<p class="sl-meta-line"><strong>Recording:</strong> ${escapeHtml(sample.recordingCircumstances)}</p>` : ""}
         ${sample.whatToNotice ? `<p class="sl-meta-line"><strong>What to listen for:</strong> ${escapeHtml(sample.whatToNotice)}</p>` : ""}
-        ${explanations}
-        ${confirmedBlock}
-        ${reviewerBlock}
+        ${explanations}${confirmedBlock}${reviewerBlock}${renderSourceAttribution(sample)}
       </div>
       <div class="sl-card-actions">
         <a class="sl-link-primary" href="${escapeHtml(sample.toolUrl)}">Check your own sound →</a>
         <a class="sl-link-secondary" href="${escapeHtml(sample.guideUrl)}">Read guide</a>
-      </div>
-    `;
-
+      </div>`;
     const audio = card.querySelector("audio");
     const statusEl = card.querySelector(".sl-player-status");
     if (audio) bindAudioElement(audio, statusEl);
@@ -210,10 +230,9 @@
     if (rendered.length) injectAudioJsonLd(rendered);
   }
 
-  function renderFullLibrary(samples) {
+  function renderFullLibrary(samples, soundCategories) {
     const root = document.querySelector("[data-sound-library='full']");
     if (!root) return;
-
     const listEl = root.querySelector("[data-sl-results]");
     const emptyEl = root.querySelector("[data-sl-empty]");
     const countEl = root.querySelector("[data-sl-count]");
@@ -232,26 +251,36 @@
       if (countEl) countEl.textContent = "0 published recordings";
       return;
     }
-
     if (controlsEl) controlsEl.hidden = false;
     if (emptyEl) emptyEl.hidden = true;
     injectAudioJsonLd(samples);
 
-    function populateSelect(select, values, defaultLabel) {
-      if (!select) return;
-      const unique = [...new Set(values.filter(Boolean))].sort();
+    const categoryLabels = new Map();
+    Object.values(soundCategories || {}).forEach((items) => {
+      if (!Array.isArray(items)) return;
+      items.forEach((item) => {
+        if (item && item.slug && item.label) categoryLabels.set(item.slug, item.label);
+      });
+    });
+    const categoryLabel = (value) => categoryLabels.get(value) || String(value).replace(/_/g, " ");
+    function populateSelect(select, values, defaultLabel, labelForValue = (value) => value) {
+      if (!select) return 0;
+      const unique = [...new Set(values.filter(Boolean))];
+      unique.sort((a, b) => String(labelForValue(a)).localeCompare(String(labelForValue(b))));
       select.innerHTML = `<option value="">${escapeHtml(defaultLabel)}</option>`;
-      unique.forEach((v) => {
+      unique.forEach((value) => {
         const opt = document.createElement("option");
-        opt.value = v;
-        opt.textContent = v;
+        opt.value = value;
+        opt.textContent = labelForValue(value);
         select.appendChild(opt);
       });
+      return unique.length;
     }
-
-    populateSelect(categorySelect, samples.map((s) => s.soundCategory), "All sound types");
+    populateSelect(categorySelect, samples.map((s) => s.soundCategory), "All sound types", categoryLabel);
     populateSelect(stageSelect, samples.map((s) => s.operatingStage), "All stages");
-    populateSelect(locationSelect, samples.map((s) => s.unitLocation), "All AC locations");
+    const locationCount = populateSelect(locationSelect, samples.map((s) => s.unitLocation), "All AC locations");
+    const locationLabel = locationSelect ? locationSelect.closest("label") : null;
+    if (locationLabel) locationLabel.hidden = !locationCount;
 
     function applyFilters() {
       const app = applianceSelect ? applianceSelect.value : "";
@@ -259,7 +288,6 @@
       const stg = stageSelect ? stageSelect.value : "";
       const loc = locationSelect ? locationSelect.value : "";
       const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
-
       const filtered = samples.filter((s) => {
         if (app && s.applianceCategory !== app) return false;
         if (cat && s.soundCategory !== cat) return false;
@@ -267,44 +295,31 @@
         if (loc && s.unitLocation !== loc) return false;
         if (q) {
           const hay = [
-            s.title,
-            s.shortDescription,
-            s.soundCategory,
-            getApplianceLabel(s.applianceCategory),
-            s.whatToNotice,
+            s.title, s.shortDescription, categoryLabel(s.soundCategory), s.soundCategory,
+            getApplianceLabel(s.applianceCategory), s.whatToNotice, s.sourceAttribution, s.creatorName,
             ...(Array.isArray(s.alternativeDescriptions) ? s.alternativeDescriptions : [])
-          ]
-            .filter(Boolean)
-            .join(" ")
-            .toLowerCase();
+          ].filter(Boolean).join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
-
       listEl.innerHTML = "";
       filtered.forEach((sample) => listEl.appendChild(renderSampleCard(sample)));
-      if (countEl) {
-        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "recording" : "recordings"}`;
-      }
+      if (countEl) countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "recording" : "recordings"}`;
       if (emptyEl) emptyEl.hidden = filtered.length > 0;
     }
-
     [applianceSelect, categorySelect, stageSelect, locationSelect].forEach((el) => {
       if (el) el.addEventListener("change", applyFilters);
     });
     if (searchInput) searchInput.addEventListener("input", applyFilters);
-    if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        if (applianceSelect) applianceSelect.value = "";
-        if (categorySelect) categorySelect.value = "";
-        if (stageSelect) stageSelect.value = "";
-        if (locationSelect) locationSelect.value = "";
-        if (searchInput) searchInput.value = "";
-        applyFilters();
-      });
-    }
-
+    if (resetBtn) resetBtn.addEventListener("click", () => {
+      if (applianceSelect) applianceSelect.value = "";
+      if (categorySelect) categorySelect.value = "";
+      if (stageSelect) stageSelect.value = "";
+      if (locationSelect) locationSelect.value = "";
+      if (searchInput) searchInput.value = "";
+      applyFilters();
+    });
     applyFilters();
   }
 
@@ -313,9 +328,10 @@
     const hasFull = document.querySelector("[data-sound-library='full']");
     if (!hasEmbedded && !hasFull) return;
 
-    loadManifest().then(({ samples }) => {
+    loadManifest().then((data) => {
+      const { samples } = data;
       if (hasEmbedded) renderEmbeddedSections(samples);
-      if (hasFull) renderFullLibrary(samples);
+      if (hasFull) renderFullLibrary(samples, data.soundCategories);
     });
   });
 })();

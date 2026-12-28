@@ -1,0 +1,1 @@
+window.NOIZORA_CONFIG={washerUrl:"",airConditionerUrl:""};

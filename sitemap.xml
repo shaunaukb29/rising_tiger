@@ -1,17 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://noizora.vercel.app/</loc></url>
-  <url><loc>https://noizora.vercel.app/washing-machine-noise-diagnosis/</loc></url>
-  <url><loc>https://noizora.vercel.app/air-conditioner-noise-diagnosis/</loc></url>
-  <url><loc>https://noizora.vercel.app/washing-machine-banging-during-spin/</loc></url>
-  <url><loc>https://noizora.vercel.app/washing-machine-grinding-noise/</loc></url>
-  <url><loc>https://noizora.vercel.app/washing-machine-squealing-squeaking-noise/</loc></url>
-  <url><loc>https://noizora.vercel.app/washing-machine-bearing-noise/</loc></url>
-  <url><loc>https://noizora.vercel.app/air-conditioner-buzzing-noise/</loc></url>
-  <url><loc>https://noizora.vercel.app/air-conditioner-rattling-noise/</loc></url>
-  <url><loc>https://noizora.vercel.app/sound-library/</loc></url>
-  <url><loc>https://noizora.vercel.app/how-it-works/</loc></url>
-  <url><loc>https://noizora.vercel.app/about/</loc></url>
-  <url><loc>https://noizora.vercel.app/privacy/</loc></url>
-  <url><loc>https://noizora.vercel.app/contact/</loc></url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://noizora.vercel.app/sitemap-core.xml</loc></sitemap>
+  <sitemap><loc>https://noizora.vercel.app/sitemap-washing-machines.xml</loc></sitemap>
+  <sitemap><loc>https://noizora.vercel.app/sitemap-air-conditioners.xml</loc></sitemap>
+  <sitemap><loc>https://noizora.vercel.app/sitemap-resources.xml</loc></sitemap>
+</sitemapindex>

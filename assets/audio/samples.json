@@ -3,7 +3,7 @@
   "libraryName": "Noizora Sound Library",
   "updatedAt": "2026-12-28",
   "status": "published_reference_clips",
-  "notes": "Contains openly licensed reference recordings from Wikimedia Commons with attribution. Not claimed as original Noizora recordings. All samples carry cause_unknown status unless independently confirmed by a qualified technician.",
+  "notes": "This initial library contains third-party reference recordings from Wikimedia Commons. They are not original Noizora recordings and none is presented as a confirmed fault example. Each sample links to its source and licence; all causes remain unconfirmed unless independently verified by a qualified technician.",
   "confirmationStatuses": {
     "confirmed_by_qualified_technician": "Confirmed by qualified technician",
     "reported_but_not_independently_confirmed": "Reported, not independently confirmed",
@@ -11,24 +11,103 @@
   },
   "soundCategories": {
     "washing_machine": [
-      { "slug": "banging_spin", "label": "Banging during spin", "guideUrl": "/washing-machine-banging-during-spin/" },
-      { "slug": "grinding_scraping", "label": "Grinding and scraping", "guideUrl": "/washing-machine-grinding-noise/" },
-      { "slug": "squealing_squeaking", "label": "Squealing and squeaking", "guideUrl": "/washing-machine-squealing-squeaking-noise/" },
-      { "slug": "bearing_rumble", "label": "Deep rumbling and bearing-like noise", "guideUrl": "/washing-machine-bearing-noise/" },
-      { "slug": "jet_engine_roar", "label": "Jet-engine / plane-taking-off descriptions", "guideUrl": "/washing-machine-bearing-noise/" },
-      { "slug": "rattling", "label": "Rattling", "guideUrl": "/washing-machine-noise-diagnosis/" },
-      { "slug": "buzzing_humming", "label": "Buzzing and humming", "guideUrl": "/washing-machine-noise-diagnosis/" },
-      { "slug": "draining_pump", "label": "Draining and pump-related sounds", "guideUrl": "/washing-machine-noise-diagnosis/" }
+      {
+        "slug": "banging_spin",
+        "label": "Banging during spin",
+        "guideUrl": "/washing-machine-banging-during-spin/"
+      },
+      {
+        "slug": "grinding_scraping",
+        "label": "Grinding and scraping",
+        "guideUrl": "/washing-machine-grinding-noise/"
+      },
+      {
+        "slug": "squealing_squeaking",
+        "label": "Squealing and squeaking",
+        "guideUrl": "/washing-machine-squealing-squeaking-noise/"
+      },
+      {
+        "slug": "bearing_rumble",
+        "label": "Deep rumbling and bearing-like noise",
+        "guideUrl": "/washing-machine-bearing-noise/"
+      },
+      {
+        "slug": "jet_engine_roar",
+        "label": "Jet-engine / plane-taking-off descriptions",
+        "guideUrl": "/washing-machine-bearing-noise/"
+      },
+      {
+        "slug": "rattling",
+        "label": "Rattling",
+        "guideUrl": "/washing-machine-noise-diagnosis/"
+      },
+      {
+        "slug": "buzzing_humming",
+        "label": "Buzzing and humming",
+        "guideUrl": "/washing-machine-noise-diagnosis/"
+      },
+      {
+        "slug": "draining_pump",
+        "label": "Draining and pump-related sounds",
+        "guideUrl": "/washing-machine-noise-diagnosis/"
+      },
+      {
+        "slug": "spin_cycle",
+        "label": "Final spin-cycle reference",
+        "guideUrl": "/washing-machine-noise-diagnosis/"
+      },
+      {
+        "slug": "wash_cycle",
+        "label": "Mid-program wash-cycle reference",
+        "guideUrl": "/washing-machine-noise-diagnosis/"
+      }
     ],
     "air_conditioner": [
-      { "slug": "buzzing", "label": "Buzzing", "guideUrl": "/air-conditioner-buzzing-noise/" },
-      { "slug": "humming", "label": "Humming", "guideUrl": "/air-conditioner-buzzing-noise/" },
-      { "slug": "rattling", "label": "Rattling", "guideUrl": "/air-conditioner-rattling-noise/" },
-      { "slug": "clicking", "label": "Clicking", "guideUrl": "/air-conditioner-noise-diagnosis/" },
-      { "slug": "hissing", "label": "Hissing", "guideUrl": "/air-conditioner-noise-diagnosis/" },
-      { "slug": "gurgling_water", "label": "Gurgling and water-like sounds", "guideUrl": "/air-conditioner-noise-diagnosis/#water-like-sounds" },
-      { "slug": "indoor_unit", "label": "Indoor-unit sounds", "guideUrl": "/air-conditioner-rattling-noise/" },
-      { "slug": "outdoor_unit", "label": "Outdoor-unit sounds", "guideUrl": "/air-conditioner-rattling-noise/" }
+      {
+        "slug": "buzzing",
+        "label": "Buzzing",
+        "guideUrl": "/air-conditioner-buzzing-noise/"
+      },
+      {
+        "slug": "humming",
+        "label": "Humming",
+        "guideUrl": "/air-conditioner-buzzing-noise/"
+      },
+      {
+        "slug": "rattling",
+        "label": "Rattling",
+        "guideUrl": "/air-conditioner-rattling-noise/"
+      },
+      {
+        "slug": "clicking",
+        "label": "Clicking",
+        "guideUrl": "/air-conditioner-noise-diagnosis/"
+      },
+      {
+        "slug": "hissing",
+        "label": "Hissing",
+        "guideUrl": "/air-conditioner-noise-diagnosis/"
+      },
+      {
+        "slug": "gurgling_water",
+        "label": "Gurgling and water-like sounds",
+        "guideUrl": "/air-conditioner-noise-diagnosis/#water-like-sounds"
+      },
+      {
+        "slug": "indoor_unit",
+        "label": "Indoor-unit sounds",
+        "guideUrl": "/air-conditioner-rattling-noise/"
+      },
+      {
+        "slug": "outdoor_unit",
+        "label": "Outdoor-unit sounds",
+        "guideUrl": "/air-conditioner-rattling-noise/"
+      },
+      {
+        "slug": "steady_hum",
+        "label": "Steady operating hum",
+        "guideUrl": "/air-conditioner-noise-diagnosis/"
+      }
     ]
   },
   "samples": [
@@ -36,121 +115,198 @@
       "id": "wm-last-spin-ref-01",
       "audioUrl": "/assets/audio/wm-last-spin.ogg",
       "audioMimeType": "audio/ogg",
-      "title": "Washing machine final spin cycle (reference sound)",
+      "title": "Washing machine final spin — reference sound",
       "applianceCategory": "washing_machine",
       "applianceType": "Domestic washing machine",
       "brand": null,
       "model": null,
-      "soundCategory": "bearing_rumble",
-      "alternativeDescriptions": ["spin cycle", "high-speed spin", "roar", "rumble", "whir"],
-      "shortDescription": "Reference example of what a washing machine sounds like during its final high-speed spin cycle.",
-      "recordingCircumstances": "Public reference recording from Wikimedia Commons (File:Washing machine last spin.ogg).",
+      "soundCategory": "spin_cycle",
+      "alternativeDescriptions": [
+        "washing machine spin cycle",
+        "final spin",
+        "steady spin noise",
+        "motor and drum rotation"
+      ],
+      "shortDescription": "A public reference recording of a domestic washing machine during its final spin. It is a general operating-sound example, not a bearing-failure sample.",
+      "recordingCircumstances": "Recorded by PDSounds contributor ezwa on 18 April 2007; source record 124. Published on Wikimedia Commons as an Ogg Vorbis file.",
       "operatingStage": "Final spin",
       "unitLocation": null,
       "durationSeconds": 60,
       "durationDisplay": "1:00",
-      "whatToNotice": "Listen for the steady rotational hum and pitch change as the drum spins. Compare this with harsh knocking, scraping, or sudden banging.",
-      "similarSounds": ["banging_spin", "grinding_scraping"],
-      "possibleExplanations": ["Normal high-speed spin sound (model dependent)", "Bearing or drive noise if louder or rougher than usual"],
+      "whatToNotice": "Listen to the steady rotational sound as the washer spins. This clip does not document a fault and is not a confirmed example of bearing wear.",
+      "similarSounds": [
+        "wash_cycle",
+        "banging_spin",
+        "grinding_scraping"
+      ],
+      "possibleExplanations": [
+        "Normal final-spin operating sound; expected sound varies by model and cycle"
+      ],
       "confirmedCause": null,
       "supportingEvidence": null,
       "confirmationStatus": "cause_unknown",
       "technicianReviewStatus": "not_reviewed",
       "reviewer": null,
-      "sourceAttribution": "Wikimedia Commons — File:Washing machine last spin.ogg",
+      "sourceAttribution": "“Washing machine last spin” by ezwa (PDSounds); public-domain dedication by the author, via Wikimedia Commons.",
       "publicationPermission": "approved",
-      "guideUrl": "/washing-machine-bearing-noise/",
-      "toolUrl": "/?appliance=washer#diagnose"
+      "guideUrl": "/washing-machine-noise-diagnosis/",
+      "toolUrl": "/?appliance=washer#diagnose",
+      "recordingOrigin": "third_party_reference",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Washing_machine_last_spin.ogg",
+      "sourceLabel": "Wikimedia Commons — Washing machine last spin.ogg",
+      "creatorName": "ezwa",
+      "creatorUrl": null,
+      "licenseName": "Public domain — dedicated by the author",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Washing_machine_last_spin.ogg",
+      "changesMade": "Noizora has not edited the recording; the public Ogg file is reproduced as published on Wikimedia Commons."
     },
     {
       "id": "wm-mid-program-ref-02",
       "audioUrl": "/assets/audio/wm-mid-program.ogg",
       "audioMimeType": "audio/ogg",
-      "title": "Washing machine mid-program wash cycle (reference sound)",
+      "title": "Washing machine mid-program — reference sound",
       "applianceCategory": "washing_machine",
       "applianceType": "Domestic washing machine",
       "brand": null,
       "model": null,
-      "soundCategory": "draining_pump",
-      "alternativeDescriptions": ["wash cycle", "tumbling", "mid cycle", "agitation", "sloshing"],
-      "shortDescription": "Reference example of what a washing machine sounds like mid-program during normal tumbling and operation.",
-      "recordingCircumstances": "Public reference recording from Wikimedia Commons (File:Washing machine mid program.ogg).",
+      "soundCategory": "wash_cycle",
+      "alternativeDescriptions": [
+        "washing machine wash cycle",
+        "mid-program",
+        "tumbling",
+        "agitation",
+        "wash-cycle operation"
+      ],
+      "shortDescription": "A public reference recording of a domestic washing machine during a mid-program wash. The source does not identify a draining-pump fault.",
+      "recordingCircumstances": "Recorded by PDSounds contributor ezwa on 19 April 2007; source record 149. Published on Wikimedia Commons as an Ogg Vorbis file.",
       "operatingStage": "Mid-program wash",
       "unitLocation": null,
       "durationSeconds": 27,
       "durationDisplay": "0:27",
-      "whatToNotice": "Notice the rhythmic pauses and lower speed compared with final spin. Use this as a baseline for spotting new grinding or metallic clicks.",
-      "similarSounds": ["rattling", "grinding_scraping"],
-      "possibleExplanations": ["Normal wash/tumbling cycle sound", "Water movement and drive motor cycling"],
+      "whatToNotice": "Notice the lower-speed, changing rhythm of the wash stage. This is a general operating reference, not a confirmed pump-noise example.",
+      "similarSounds": [
+        "spin_cycle",
+        "rattling",
+        "grinding_scraping"
+      ],
+      "possibleExplanations": [
+        "Normal wash and drum-tumbling operation; sound varies by model and programme"
+      ],
       "confirmedCause": null,
       "supportingEvidence": null,
       "confirmationStatus": "cause_unknown",
       "technicianReviewStatus": "not_reviewed",
       "reviewer": null,
-      "sourceAttribution": "Wikimedia Commons — File:Washing machine mid program.ogg",
+      "sourceAttribution": "“Washing machine mid program” by ezwa (PDSounds); public-domain dedication by the author, via Wikimedia Commons.",
       "publicationPermission": "approved",
       "guideUrl": "/washing-machine-noise-diagnosis/",
-      "toolUrl": "/?appliance=washer#diagnose"
+      "toolUrl": "/?appliance=washer#diagnose",
+      "recordingOrigin": "third_party_reference",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Washing_machine_mid_program.ogg",
+      "sourceLabel": "Wikimedia Commons — Washing machine mid program.ogg",
+      "creatorName": "ezwa",
+      "creatorUrl": null,
+      "licenseName": "Public domain — dedicated by the author",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Washing_machine_mid_program.ogg",
+      "changesMade": "Noizora has not edited the recording; the public Ogg file is reproduced as published on Wikimedia Commons."
     },
     {
       "id": "ac-hum-ref-01",
-      "audioUrl": "/assets/audio/ac-hum-1.wav",
-      "audioMimeType": "audio/wav",
-      "title": "Air conditioner steady hum — example 1 (reference sound)",
+      "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/99/Air_conditioner_hum_%28Gravity_Sound%29.wav/Air_conditioner_hum_%28Gravity_Sound%29.wav.mp3",
+      "audioMimeType": "audio/mpeg",
+      "title": "Air conditioner steady hum — reference recording 1",
       "applianceCategory": "air_conditioner",
       "applianceType": "Air conditioner",
       "brand": null,
       "model": null,
-      "soundCategory": "humming",
-      "alternativeDescriptions": ["AC hum", "buzzing", "steady hum", "fan hum", "drone"],
-      "shortDescription": "Reference example of what a steady air conditioner hum sounds like during operation.",
-      "recordingCircumstances": "Public reference recording from Wikimedia Commons (File:Air conditioner hum (Gravity Sound).wav).",
+      "soundCategory": "steady_hum",
+      "alternativeDescriptions": [
+        "AC hum",
+        "steady air conditioner hum",
+        "fan hum",
+        "continuous low hum"
+      ],
+      "shortDescription": "A third-party reference recording labelled as an air-conditioner hum. It is a steady operating-sound example, not a recording of a diagnosed fault.",
+      "recordingCircumstances": "Created by Gravity Sound and published on Wikimedia Commons. The source describes an air-conditioner hum; it does not identify a specific unit location or fault.",
       "operatingStage": "Steady operation",
       "unitLocation": null,
       "durationSeconds": 14,
       "durationDisplay": "0:14",
-      "whatToNotice": "Listen for the continuous low hum without sharp crackling, metallic rattling, or sudden surges.",
-      "similarSounds": ["buzzing", "rattling"],
-      "possibleExplanations": ["Normal operating hum", "Fan or airflow noise (model dependent)"],
+      "whatToNotice": "Listen for the continuous, relatively even hum. Compare it with a new, harsh, intermittent or crackling sound, but do not infer an electrical fault from this reference clip.",
+      "similarSounds": [
+        "humming",
+        "buzzing",
+        "rattling"
+      ],
+      "possibleExplanations": [
+        "Steady fan or airflow operating hum; no fault is documented in the source recording"
+      ],
       "confirmedCause": null,
       "supportingEvidence": null,
       "confirmationStatus": "cause_unknown",
       "technicianReviewStatus": "not_reviewed",
       "reviewer": null,
-      "sourceAttribution": "Wikimedia Commons — Gravity Sound (File:Air conditioner hum (Gravity Sound).wav)",
+      "sourceAttribution": "“Air conditioner hum” by Gravity Sound, licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), via Wikimedia Commons.",
       "publicationPermission": "approved",
-      "guideUrl": "/air-conditioner-buzzing-noise/",
-      "toolUrl": "/?appliance=aircon#diagnose"
+      "guideUrl": "/air-conditioner-noise-diagnosis/",
+      "toolUrl": "/?appliance=aircon#diagnose",
+      "recordingOrigin": "third_party_reference",
+      "creatorName": "Gravity Sound",
+      "creatorUrl": "https://www.gravitysound.studio/",
+      "licenseName": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changesMade": "Playback uses the MP3 transcode provided by Wikimedia Commons from the original WAV. No additional audio editing has been made by Noizora.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Air_conditioner_hum_(Gravity_Sound).wav",
+      "sourceLabel": "Wikimedia Commons — Air conditioner hum (Gravity Sound).wav"
     },
     {
       "id": "ac-hum-ref-02",
-      "audioUrl": "/assets/audio/ac-hum-2.wav",
-      "audioMimeType": "audio/wav",
-      "title": "Air conditioner steady hum — example 2 (reference sound)",
+      "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/dc/Air_conditioner_hum_2_%28Gravity_Sound%29.wav/Air_conditioner_hum_2_%28Gravity_Sound%29.wav.mp3",
+      "audioMimeType": "audio/mpeg",
+      "title": "Air conditioner steady hum — reference recording 2",
       "applianceCategory": "air_conditioner",
       "applianceType": "Air conditioner",
       "brand": null,
       "model": null,
-      "soundCategory": "buzzing",
-      "alternativeDescriptions": ["AC buzz", "humming", "low drone", "compressor hum"],
-      "shortDescription": "Second reference example of an air conditioner hum for side-by-side comparison.",
-      "recordingCircumstances": "Public reference recording from Wikimedia Commons (File:Air conditioner hum 2 (Gravity Sound).wav).",
+      "soundCategory": "steady_hum",
+      "alternativeDescriptions": [
+        "AC hum",
+        "steady air conditioner hum",
+        "fan hum",
+        "continuous low hum"
+      ],
+      "shortDescription": "A second third-party reference recording labelled as an air-conditioner hum. It is provided for acoustic comparison, not as a confirmed example of an electrical or compressor fault.",
+      "recordingCircumstances": "Created by Gravity Sound and published on Wikimedia Commons. The source describes an air-conditioner hum; it does not identify a specific unit location or fault.",
       "operatingStage": "Steady operation",
       "unitLocation": null,
       "durationSeconds": 18,
       "durationDisplay": "0:18",
-      "whatToNotice": "Compare the tone and pitch against example 1. A newly loud or harsh electrical-sounding buzz warrants switching the unit off for inspection.",
-      "similarSounds": ["humming", "rattling"],
-      "possibleExplanations": ["Normal operating hum", "Vibration or electrical buzz if new and harsh"],
+      "whatToNotice": "Compare its tonal character with the first reference hum. A recording cannot establish whether a real-world buzz is electrical, mechanical or simply part of normal operation.",
+      "similarSounds": [
+        "humming",
+        "buzzing",
+        "rattling"
+      ],
+      "possibleExplanations": [
+        "Steady fan or airflow operating hum; no fault is documented in the source recording"
+      ],
       "confirmedCause": null,
       "supportingEvidence": null,
       "confirmationStatus": "cause_unknown",
       "technicianReviewStatus": "not_reviewed",
       "reviewer": null,
-      "sourceAttribution": "Wikimedia Commons — Gravity Sound (File:Air conditioner hum 2 (Gravity Sound).wav)",
+      "sourceAttribution": "“Air conditioner hum 2” by Gravity Sound, licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), via Wikimedia Commons.",
       "publicationPermission": "approved",
-      "guideUrl": "/air-conditioner-buzzing-noise/",
-      "toolUrl": "/?appliance=aircon#diagnose"
+      "guideUrl": "/air-conditioner-noise-diagnosis/",
+      "toolUrl": "/?appliance=aircon#diagnose",
+      "recordingOrigin": "third_party_reference",
+      "creatorName": "Gravity Sound",
+      "creatorUrl": "https://www.gravitysound.studio/",
+      "licenseName": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changesMade": "Playback uses the MP3 transcode provided by Wikimedia Commons from the original WAV. No additional audio editing has been made by Noizora.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Air_conditioner_hum_2_(Gravity_Sound).wav",
+      "sourceLabel": "Wikimedia Commons — Air conditioner hum 2 (Gravity Sound).wav"
     }
   ]
 }

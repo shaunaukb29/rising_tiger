@@ -70,3 +70,6 @@
 .example-result__item p{margin:0;color:#596780;font-size:.9rem}
 .example-result__note{margin:14px 0 0;color:#596780;font-size:.82rem}
 @media(max-width:720px){.example-result{padding:17px}.example-result__grid{grid-template-columns:1fr}.example-result__top{display:grid;gap:4px}}
+
+/* Keep the appliance selector in two columns at narrow mobile widths */
+@media(max-width:720px){.appliances{grid-template-columns:repeat(2,minmax(0,1fr))}}
